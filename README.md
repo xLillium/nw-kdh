@@ -1,13 +1,16 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/still.jpg">
-    <img src="docs/media/trailer.gif" width="100%" alt="Ninja Rush gameplay — Rumi leaps across Quad Steps, races a train over the Han, runs up the Warped Wall and hits the buzzer">
-  </picture>
-  <br>
-  <sub><a href="https://raw.githubusercontent.com/xLillium/nw-kdh/master/docs/media/trailer.gif">Open GIF</a> &nbsp;·&nbsp; Download 40s trailer (<a href="https://github.com/xLillium/nw-kdh/releases/latest/download/Ninja-Rush-Trailer.mp4">1080p60</a> / <a href="https://github.com/xLillium/nw-kdh/releases/latest/download/Ninja-Rush-Vertical.mp4">Portrait</a>)</sub>
-</p>
+<h1 align="center">
+  <a href="https://ninja-rush-seoul.vercel.app/">
+    <img src="docs/media/seoul.jpg" alt="Ninja Rush — Play in your browser" width="100%">
+  </a>
+</h1>
 
-<h1 align="center"><a href="https://ninja-rush-seoul.vercel.app/">Play Ninja Rush ↗</a></h1>
+<p align="center">
+  <strong><a href="https://ninja-rush-seoul.vercel.app/">Play now</a></strong>　·　
+  <a href="https://github.com/xLillium/nw-kdh/releases/latest/download/Ninja-Rush.html">Download offline</a>　·　
+  <a href="https://github.com/xLillium/nw-kdh/releases/latest">Release</a>　·　
+  <a href="#controls">Controls</a>　·　
+  <a href="docs/DEVELOPMENT.md">Build guide</a>
+</p>
 
 <p align="center">
   <strong>Five courses. 33 obstacles. One buzzer.</strong><br>
@@ -16,10 +19,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/xLillium/nw-kdh/releases/latest/download/Ninja-Rush.html">Play offline</a> ·
-  <a href="https://github.com/xLillium/nw-kdh/releases/latest">Releases</a> ·
-  <a href="#controls">Controls</a> ·
-  <a href="docs/DEVELOPMENT.md">Build</a>
+  <img width="100%" src="docs/media/trailer.gif" alt="Rumi leaps across Quad Steps, races a train over the Han, runs up the Warped Wall and hits the buzzer">
+  <br>
+  <sub><a href="https://raw.githubusercontent.com/xLillium/nw-kdh/master/docs/media/trailer.gif">Open gameplay GIF</a> &nbsp;◆&nbsp; <a href="https://github.com/xLillium/nw-kdh/releases/latest/download/Ninja-Rush-Trailer.mp4">40-second trailer with sound</a> &nbsp;◆&nbsp; <a href="https://github.com/xLillium/nw-kdh/releases/latest/download/Ninja-Rush-Vertical.mp4">Portrait trailer</a></sub>
 </p>
 
 ## Your first run
@@ -114,12 +116,6 @@ Open [127.0.0.1:5188](http://127.0.0.1:5188/). To play without Node.js, download
 The game uses **Three.js r187** with WebGPU and automatic WebGL2 fallback. A 120 Hz simulation drives live runs, ghosts and replays. The renderer interpolates between ticks and adjusts scene resolution independently of the controls.
 
 [Build and test](docs/DEVELOPMENT.md)　·　[Character motion](scripts/hero/README.md)　·　[Gameplay screenshots](https://github.com/xLillium/nw-kdh/releases/latest/download/Ninja-Rush-Screenshots.zip)　·　[All downloads](https://github.com/xLillium/nw-kdh/releases/latest)
-
-<p align="center">
-  <a href="https://ninja-rush-seoul.vercel.app/">
-    <img src="docs/media/seoul.jpg" alt="Play Ninja Rush in your browser" width="100%">
-  </a>
-</p>
 
 ---
 
