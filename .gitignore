@@ -1,0 +1,14 @@
+node_modules/
+dist/
+test-results/
+artifacts/
+*.log
+.DS_Store
+playwright-report/
+.cache/
+__pycache__/
+.vite/
+*.tsbuildinfo
+*.tmp
+.vercel
+.env*

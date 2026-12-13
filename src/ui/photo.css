@@ -1,0 +1,99 @@
+.posing #overlay,.posing #hud {display:none!important}
+.posing #venue {cursor:grab}
+.posing #venue.moving {cursor:move}
+.posing #venue:active {cursor:grabbing}
+#photo-studio {font-size:clamp(12px,min(1.13vw,2.1svh),19px);--edge:clamp(44px,3.8vw,60px);text-transform:uppercase;
+ --midnight:linear-gradient(112deg,#141735fa,#0a0a23f0 64%,#17102df5)}
+#photo-studio button {white-space:nowrap;touch-action:manipulation}
+#thirds {position:absolute;inset:0;
+ background:repeating-linear-gradient(90deg,transparent 0 calc(100% / 3 - 1px),#ffffff66 calc(100% / 3 - 1px) calc(100% / 3)),
+ repeating-linear-gradient(0deg,transparent 0 calc(100% / 3 - 1px),#ffffff66 calc(100% / 3 - 1px) calc(100% / 3))}
+#photo-head {position:absolute;left:var(--safe-l);right:var(--safe-r);top:var(--safe-t);display:flex;align-items:flex-start;justify-content:space-between}
+.photo-title,.photo-actions,#frame-step {display:flex;position:relative;align-items:center;isolation:isolate;color:#fff}
+.photo-title:before,.photo-actions:before,#frame-step:before,#photo-bar:before {
+ content:"";inset:0;position:absolute;transform:skewX(-8deg);background:var(--midnight);z-index:-1;
+ box-shadow:inset 0 1px #e6deff38,inset 0 -2px #b1cdf322,0 4px 12px #0807183d}
+.photo-title {gap:1em;padding-right:2em}
+.photo-title b,.photo-title small {display:block}
+.photo-title b {font:italic 800 1.49em/.99 var(--race);letter-spacing:.015em}
+.photo-title small {font-size:.68em;letter-spacing:.13em;color:var(--ice);font-weight:850;margin-top:.32em}
+.photo-title i {width:calc(var(--edge)*1.13);height:calc(var(--edge)*1.13);font-size:1.75em;background:var(--rose);transform:skewX(-8deg)}
+.photo-title .glyph {transform:skewX(8deg)}
+#photo-studio .photo-key {width:var(--edge);height:var(--edge);font-size:clamp(19px,1.35em,28px)}
+#photo-studio .photo-key[aria-pressed=true] {color:var(--gold);background:#8c76fc33}
+#photo-close {margin-left:.16em}
+.photo-actions:after {content:"";position:absolute;right:var(--edge);width:1px;height:53%;background:#c9bfff36;transform:skewX(-8deg)}
+#frame-step {position:absolute;left:50%;transform:translateX(-50%)}
+#frame-step div {text-align:center;min-width:6.16em;padding:.35em 0;display:grid;gap:.18em}
+#frame-step span {font-size:.64em;letter-spacing:.14em;color:var(--gold);font-weight:860}
+#photo-time {font:500 1.08em/1.1 Time,monospace}
+.photo-foot {position:absolute;left:var(--safe-l);right:var(--safe-r);bottom:var(--safe-b);display:grid;justify-items:center;gap:.85em}
+#photo-tip {font-size:.8em;color:white;font-weight:840;letter-spacing:.087em;text-align:center;text-wrap:balance;
+ text-shadow:0 2px 6px #000,0 1px 3px #000,0 0 11px #130d2a}
+#photo-bar {position:relative;isolation:isolate;padding:.87em 1.65em .17em;
+ pointer-events:auto;width:min(100%,54em)}
+#photo-bar:before {transform:skewX(-5deg);border-bottom:2px solid #6ffaff87}
+.camera-row,.photo-shortcuts,#compositions {display:flex;align-items:center}
+.camera-row {gap:.8em}
+#compositions {flex:1}
+#compositions button {font-size:.88em;font-weight:840;flex:1;letter-spacing:.052em;height:var(--edge);color:#d2cfea;isolation:isolate}
+#compositions button[aria-pressed=true] {color:#fff}
+#compositions button[aria-pressed=true]:before,#photo-save:before {content:"";position:absolute;inset:0;z-index:-1;background:var(--rose);transform:skewX(-8deg)}
+.photo-shortcuts {border-left:1px solid #b5c5ee36;padding-left:.72em}
+#photo-save {gap:.58em;width:10.46em;height:var(--edge);font-weight:950;font-size:.95em;color:var(--ink);isolation:isolate}
+#photo-save .glyph {font-size:1.34em}
+#photo-save:before {background:linear-gradient(103deg,#ffef80 0,#feda38 30%,#ffbe29);box-shadow:inset 0 2px #fff3a7,inset 0 -2px #ed8111}
+.photo-options {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1.63em;margin:1.08em .2em .25em}
+.photo-option {display:grid;min-width:0;font-size:.81em;font-weight:820;color:#c3caeb;letter-spacing:.07em}
+.photo-option span {display:flex;justify-content:space-between;align-items:baseline}
+.photo-option b {font:500 .99em Time,monospace;color:var(--ice);letter-spacing:0}
+.photo-option input {display:block;min-width:0;width:100%;height:clamp(35px,2.65vw,44px);accent-color:var(--gold);touch-action:none}
+@media(hover:hover) {
+  #photo-studio button:hover {filter:brightness(1.13);color:var(--ice)}
+  #photo-studio #photo-save:hover {color:#000}
+}
+@media(max-width:850px) {
+  #photo-studio {font-size:12px}
+  #photo-bar {padding:.57em 1.22em .08em}
+  .photo-options {gap:1.12em;margin:.82em .21em .15em}
+  #photo-save {height:44px}
+  #photo-tip {font-size:10px}
+  .photo-title {padding-right:1em}
+}
+@media(max-width:660px) {
+  .photo-title i {display:none}
+  .photo-title {height:44px;padding:0 1em;color:white;border-left:3px solid var(--rose)}
+  .photo-title b {font-size:1.26em}
+  .photo-title small {letter-spacing:.07em}
+  .camera-row {gap:.27em}
+  #photo-bar {padding:.4em .57em .25em}
+  #photo-bar:before {transform:none}
+  #compositions button {font-size:10px;letter-spacing:0}
+  .photo-shortcuts {padding-left:0;border-left:none}
+  #photo-save {width:44px}
+  #photo-save span {display:none}
+  #photo-save .glyph {font-size:21px}
+}
+@media(max-width:510px) {
+  #frame-step {top:54px}
+  .camera-row {display:grid;grid-template-columns:1fr auto;gap:.22em .52em}
+  #compositions {grid-column:span 2}
+  #compositions button {font-size:11.5px}
+  #photo-save {width:100%;grid-row:2;grid-column:1}
+  #photo-save span {display:block}
+  #photo-bar {padding:.48em .94em .07em}
+  .photo-shortcuts {grid-column:2;grid-row:2}
+  .photo-options {grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:.24em 1.48em;margin-top:1.17em}
+  .photo-option input {height:32px}
+  #photo-tip {font-size:9.6px}
+}
+@media(orientation:landscape) and (max-height:520px) {
+  #photo-studio {--safe-t:max(env(safe-area-inset-top),8px);--safe-b:max(env(safe-area-inset-bottom),7px)}
+  .photo-foot {gap:0}
+  #photo-bar {padding:.17em 1em .08em;width:min(100%,57em)}
+  #photo-tip {display:none}
+  .photo-options {margin:.28em .1em .08em}
+  .photo-option input {height:25px}
+  .photo-option span {font-size:9.5px}
+  #photo-bar:before {transform:skewX(-3deg)}
+}

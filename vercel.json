@@ -1,0 +1,5 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run typecheck && node scripts/release.mjs --site-only",
+  "outputDirectory": "dist"
+}

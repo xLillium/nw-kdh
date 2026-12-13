@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0c0d29">
+  <meta name="description" content="Play as Rumi across 33 obstacles and five courses in Seoul. Climb Moonrise Tower or race a train at sunrise. An unofficial fan game for desktop and mobile.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ninja Rush — KPop Demon Hunters">
+  <meta property="og:description" content="Race as Rumi across Seoul. Five courses, 33 obstacles and one last buzzer. Play this unofficial fan game in your browser.">
+  <meta property="og:image" content="https://ninja-rush-seoul.vercel.app/ninja-rush.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rumi sprinting above Seoul in a neon-lit obstacle stadium under the Ninja Rush title.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ninja Rush — KPop Demon Hunters">
+  <meta name="twitter:description" content="Race as Rumi across 33 obstacles in Seoul. An unofficial fan game for desktop and mobile.">
+  <meta name="twitter:image" content="https://ninja-rush-seoul.vercel.app/ninja-rush.jpg">
+  <title>Ninja Rush — KPop Demon Hunters</title>
+  <link rel="icon" type="image/svg+xml" href="./spark.svg">
+  <link rel="preload" href="./art/mark.webp" as="image">
+  <link rel="preload" href="./art/stadium.webp" as="image" media="(min-aspect-ratio: 1/1)">
+  <link rel="preload" href="./art/portrait.webp" as="image" media="(max-aspect-ratio: 1/1)">
+  <link rel="stylesheet" href="./src/ui/base.css">
+</head>
+<body>
+  <canvas id="venue" aria-label="Ninja Rush obstacle course"></canvas>
+  <main id="stage">
+    <section id="home" class="view" aria-label="Main menu">
+      <picture id="cover">
+        <source media="(max-aspect-ratio: 1/1)" srcset="./art/portrait.webp">
+        <img src="./art/stadium.webp" alt="" fetchpriority="high" draggable="false">
+      </picture>
+      <div id="dust" aria-hidden="true"></div>
+      <div class="utilities">
+        <button data-go="records" class="icon" aria-label="Records" title="Records" data-i="trophy"></button>
+        <button data-go="sound" class="icon" aria-label="Mute" title="Mute" data-i="volume"></button>
+        <button data-go="settings" class="icon" aria-label="Settings" title="Settings" data-i="cog"></button>
+        <button data-go="full" class="icon" aria-label="Fullscreen" title="Fullscreen" data-i="full"></button>
+      </div>
+      <div class="titleblock">
+        <h1>
+          <span class="brandline"><i></i>KPOP DEMON HUNTERS<i></i></span>
+          <img class="mark" src="./art/mark.webp" fetchpriority="high" alt="Ninja Rush" draggable="false">
+        </h1>
+        <button data-go="play" class="cta start" id="start"><span>Start run</span><i data-i="fast"></i></button>
+        <div class="links">
+          <button data-go="series" id="series-entry" aria-label="Seoul Series"><i data-i="flag"></i>Series</button>
+          <span></span>
+          <button data-go="courses"><i data-i="courses"></i>Courses</button>
+          <span></span>
+          <button data-go="guide" aria-label="How to play"><i data-i="pad"></i>Guide</button>
+        </div>
+      </div>
+      <button id="now" data-go="courses" aria-label="Change course"></button>
+    </section>
+    <section id="hud" class="view" aria-label="Race" hidden></section>
+    <section id="overlay" class="view" hidden></section>
+    <aside id="toast" role="status" hidden></aside>
+    <section id="loading" class="view" hidden>
+      <div class="loader"><img src="./art/mark.webp" alt="Ninja Rush" draggable="false"><p id="venue-name"></p><div></div></div>
+    </section>
+  </main>
+  <noscript>Enable JavaScript to play Ninja Rush.</noscript>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

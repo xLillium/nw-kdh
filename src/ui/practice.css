@@ -1,0 +1,119 @@
+#coach-strip{pointer-events:auto;position:absolute;z-index:3;left:50%;bottom:var(--b);transform:translateX(-50%);
+  display:flex;gap:.88em;align-items:center;padding:.5em .84em;isolation:isolate;text-align:center;white-space:nowrap}
+#coach-strip:before{content:'';position:absolute;inset:0;background:var(--glass);transform:skew(-8deg);
+  box-shadow:inset 0 1px #ffffff42;z-index:-1}
+#coach-strip .icon{--box:clamp(44px,2.52em,68px)}
+#coach-strip :is(.cta,[data-go=tempo],#route){min-width:44px;min-height:max(44px,3.21em);font-size:.87em;gap:.56em;padding:0 .92em}
+#coach-strip [data-go=tempo]{color:var(--ice)}
+#coach-strip #route{color:#f7ecff}
+#coach-strip :is([data-go=tempo],#route) .glyph{font-size:1.26em}
+#coach-strip .cta{font-size:.92em;min-width:9em}
+#coach-strip .cta strong{font-weight:935}
+#coach-strip .cta:before {box-shadow:none}
+#demo-action{position:absolute;right:var(--xr);top:calc(var(--y) + 4.85em);isolation:isolate;
+ color:var(--ink);font:italic 940 1.03em/1.26 var(--type);padding:.43em .94em;letter-spacing:.03em}
+#demo-action:before{content:'';position:absolute;inset:0;transform:skew(-10deg);background:var(--gold);z-index:-1;box-shadow:-.15em .16em var(--rose)}
+#hud.demo #limit{color:var(--ice)}
+#hud.demo #cue{bottom:calc(var(--b) + max(68px,4.76em));width:min(86vw,24em)}
+#hud.demo #grip{bottom:auto;top:calc(var(--y) + 5.2em);left:var(--x)}
+#overlay[data-panel=drill] .shade{background:linear-gradient(90deg,#090824f5 15%,#080720cf 40%,#07042138 99%);backdrop-filter:blur(4px)}
+.panel.practice-result {width:33em;margin-left:4vw;justify-self:start}
+.panel.practice-result h2 {font-size:3.24em;margin-bottom:.3em}
+.panel.practice-result h3 {font-size:1.32em;color:var(--ice);margin-bottom:1.05em}
+.drill-times{display:flex;justify-content:space-between;border-block:1px solid var(--line);padding:.94em 0;gap:.52em}
+.drill-times>div{color:var(--muted);font:800 .77em/1.2 var(--type);text-transform:uppercase;letter-spacing:.073em}
+.drill-times strong{display:block;color:white;font:500 1.69em/1.2 Time,monospace;letter-spacing:0;margin-top:.17em}
+.drill-times>div:first-child strong{color:var(--gold)}
+.drill-times.technique{border-top:none}
+.drill-times.technique strong{color:var(--ice);font-size:1.28em}
+.practice-bars{margin:1em 0}
+.timing-bar{display:grid;grid-template-columns:9.4em 1fr 5.6em;align-items:center;gap:1em;font-size:.88em;min-height:2.08em}
+.timing-bar>b{display:flex;gap:.7em;color:#a6a8d1;font-size:.96em}
+.timing-bar>b span{color:white;white-space:nowrap}
+.timing-bar>strong{font:italic 900 .87em/1.1 var(--type);color:#ff8bbc;text-align:right;text-transform:uppercase}
+.timing-bar.spot>strong{color:var(--gold)}
+.timing-bar .meter{height:.46em;display:block;position:relative;background:#b9c9e64c;transform:skew(-10deg)}
+.timing-bar .meter>*{position:absolute;top:0;bottom:0}
+.timing-bar .meter i{background:linear-gradient(95deg,#ffbf1d,var(--gold))}
+.timing-bar .meter span{top:-.31em;bottom:-.31em;width:.26em;min-width:3px;background:white;
+  transform:translateX(-50%);box-shadow:0 0 .11em #081332,0 0 .31em #fff7}
+.practice-result p{margin:1em 0 1.56em}
+.practice-result .actions{gap:.92em;flex-wrap:nowrap}
+.practice-result .actions>*{flex:1}
+.practice-result .actions.minor{margin-top:.64em;gap:.68em}
+.practice-result .actions.minor .plain{font-size:.84em;padding-inline:.63em}
+@media(max-aspect-ratio:1/1),(max-width:760px){
+  #coach-strip{gap:.4em;font-size:clamp(12.5px,3vw,18px);padding:.4em .72em;max-width:94vw}
+  #coach-strip .cta{min-width:6.5em}
+  #coach-strip :is(.cta,[data-go=tempo],#route){gap:.26em;padding-inline:.47em}
+  #hud.demo #cue{bottom:calc(var(--b) + max(77px,5em))}
+}
+@media(max-width:480px){
+  #coach-strip:before{transform:none}
+  #coach-strip :is([data-go=tempo],#route) .glyph{display:none}
+  #coach-strip #route{max-width:6.66em;white-space:normal;font-size:.82em;line-height:1.28}
+  #demo-action{font-size:1.17em;top:calc(var(--y) + 4.2em)}
+  #overlay[data-panel=drill] .shade{background:#0b0b27e8;backdrop-filter:blur(9px)}
+  #overlay .panel.practice-result{justify-self:center;width:calc(100% - .44em);margin:0}
+  .panel.practice-result h2{font-size:clamp(26px,8.52vw,3.24em)}
+  .drill-times>div{font-size:clamp(10px,2.88vw,.86em)}
+  .drill-times strong{font-size:1.52em}
+  .timing-bar{font-size:.83em;gap:.64em;grid-template-columns:8.1em 1fr 4.85em}
+  .practice-result .actions{gap:.66em}
+  .practice-result .actions .plain{font-size:.84em;padding:.35em .52em}
+  .practice-result .actions .cta{font-size:1.08em;padding:0 1em}
+  .practice-result .actions.minor .plain{font-size:.73em;padding-inline:.4em;gap:.44em}
+}
+@media(max-width:355px){
+  .practice-result .actions .plain .glyph{display:none}
+  #coach-strip{padding:.32em;gap:.33em}
+}
+@media(max-height:642px) and (min-aspect-ratio:6/5) {
+  #overlay .panel.practice-result{margin:0 auto;width:min(64em,100%);display:grid;grid-template-columns:47.5% 47.5%;column-gap:5%;
+    padding-block:.25em;grid-template-areas:'kicker marks' 'headline marks' 'event marks' 'times marks' 'extra tip' 'repeat choices'}
+  .practice-result .overline{grid-area:kicker;gap:.4em;font-size:clamp(10px,1.66vw,.86em);white-space:nowrap;letter-spacing:.08em}
+  .panel.practice-result h2{grid-area:headline;font-size:clamp(21px,3.8vw,3em);margin:.24em 0 .23em}
+  .panel.practice-result h3{grid-area:event;margin-bottom:.75em;font-size:1.08em}
+  .panel.practice-result .drill-times{grid-area:times;padding:.8em 0;align-items:center}
+  .panel.practice-result .drill-times.technique{grid-area:extra}
+  .panel.practice-result .drill-times>div{font-size:clamp(10px,1.6vw,.8em);letter-spacing:.025em}
+  .panel.practice-result .drill-times strong{font-size:1.44em;white-space:nowrap}
+  .panel.practice-result .drill-times.technique strong{font-size:1.17em}
+  .panel.practice-result .practice-bars{grid-area:marks;align-self:end;margin:1.48em .19em .63em 0}
+  .panel.practice-result p{grid-area:tip;align-self:center;font-size:.88em;margin:.24em 0}
+  .panel.practice-result .actions{grid-area:repeat;font-size:clamp(11px,1.87vw,1.04em);gap:.72em;margin-top:1.11em}
+  .panel.practice-result .actions.minor{grid-area:choices}
+  .panel.practice-result .actions .plain{padding:.25em .48em}
+  .panel.practice-result .actions .cta{padding-inline:.62em;font-size:1.15em}
+  .panel.practice-result:not(:has(.practice-bars)) p{grid-area:marks;align-self:end;font-size:1.03em;max-width:22em}
+  .timing-bar{font-size:clamp(11.5px,2vw,.91em);gap:.56em;grid-template-columns:8.1em 1fr 4.78em;min-height:1.98em}
+  .panel.lesson-pause{width:min(88%,42em);margin:0 auto;padding-block:.18em}
+  .panel.lesson-pause h2{font-size:2.22em;margin:.16em 0 .32em}
+  .panel.lesson-pause h3{margin-bottom:.3em}
+  .panel.lesson-pause nav{grid-template-columns:1fr 1fr;gap:.58em 1.17em;width:100%;margin-top:.81em}
+  .panel.lesson-pause p{max-width:none;line-height:1.3}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .panel.practice-result .actions.minor .plain .glyph{display:none}
+  .panel.practice-result .actions.minor .plain{font-size:.9em}
+  .panel.practice-result .practice-bars{margin-top:2.08em}
+  .panel.practice-result .drill-times{padding:.68em 0}
+  #overlay[data-panel=drill] .shade{background:linear-gradient(90deg,#090824ef,#070421bd)}
+  #hud.demo #cue{bottom:calc(var(--b) + 63px);font-size:.96em}
+  #hud.demo #assist{padding:.45em .82em}
+  #hud.demo #explain{display:none}
+}
+@media(max-height:420px) and (max-width:720px) and (orientation:landscape){
+  .panel.lesson-pause{width:93%}
+  .panel.lesson-pause nav .plain{font-size:.85em}
+  .panel.lesson-pause h2{font-size:2.03em}
+  .panel.lesson-pause p{font-size:.92em}
+  #coach-strip{font-size:11.5px;gap:.26em;padding-inline:.57em}
+  #coach-strip :is([data-go=tempo],#route) .glyph{display:none}
+  #hud.demo #timing-face{font-size:1.13em}
+}
+@media(min-aspect-ratio:6/5){
+  #hud.demo #cue{bottom:var(--b);left:auto;right:var(--xr);transform:none;width:min(34vw,23em);align-items:end}
+  #hud.demo #assist{max-width:100%;margin-right:.5em}
+  #coach-strip{left:var(--x);transform:none}
+}
